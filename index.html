@@ -154,6 +154,7 @@ function load(){
 }
 function persist(){
   clearTimeout(T);T=null;
+  if(!COMP&&S&&P()&&$("body")&&$("ed").style.display!=="none"){var pp=P(),bb=$("body");pp.h=bb.innerHTML==="<br>"?"":bb.innerHTML;pp.b=bb.textContent}
   if(DB){
     try{var tx=DB.transaction("s","readwrite");tx.objectStore("s").put(S,"state");
       tx.oncomplete=function(){$("st").textContent="Guardado"};
@@ -187,14 +188,26 @@ $("dp").onclick=function(){var p=P();if(!p)return;ask("¿Borrar este tema? No se
   var f=F();f.p=f.p.filter(function(x){return x!==p});S.pa=null;all();view("posts");persist()})};
 $("b1").onclick=function(){view("forums")};
 $("b2").onclick=function(){persist();rPosts();view("posts")};
+var COMP=false;
 function typed(){
-  var p=P();if(!p)return;var b=$("body");
-  if(b.innerHTML==="<br>")b.innerHTML="";
-  p.t=$("title").value;p.h=b.innerHTML;p.b=b.innerText;p.u=Date.now();later();
+  var p=P();if(!p)return;
+  p.t=$("title").value;p.u=Date.now();
+  $("st").textContent="Guardando…";clearTimeout(T);T=setTimeout(flush,300);
 }
-$("title").oninput=typed;$("body").oninput=typed;
+/* lee el cuerpo recién cuando no hay una composición activa (emoji, tildes, IME) */
+function flush(){
+  if(COMP){clearTimeout(T);T=setTimeout(flush,300);return}
+  var p=P();if(!p){persist();return}
+  var b=$("body");
+  p.h=b.innerHTML==="<br>"?"":b.innerHTML;p.b=b.textContent;
+  persist();
+}
+$("title").oninput=typed;
+$("body").oninput=function(e){typed()};
+$("body").addEventListener("compositionstart",function(){COMP=true});
+$("body").addEventListener("compositionend",function(){COMP=false;typed()});
 $("q").oninput=rPosts;
-document.addEventListener("selectionchange",function(){var s=getSelection();if(s.rangeCount&&$("body").contains(s.anchorNode))rng=s.getRangeAt(0).cloneRange()});
+document.addEventListener("selectionchange",function(){if(COMP)return;var s=getSelection();if(s.rangeCount&&$("body").contains(s.anchorNode))rng=s.getRangeAt(0).cloneRange()});
 function rs(){
   var b=$("body");b.focus();var s=getSelection();s.removeAllRanges();
   if(rng&&b.contains(rng.startContainer))s.addRange(rng);else{var r=document.createRange();r.selectNodeContents(b);r.collapse(false);s.addRange(r)}
