@@ -62,6 +62,8 @@ dialog::backdrop{background:#0008}
 dialog textarea{width:100%;height:38vh;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:12px/1.4 monospace;padding:8px}
 dialog p{margin:0 0 8px;color:var(--soft);font-size:.88rem}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer}
+.sw input{width:18px;height:18px;accent-color:var(--lilac)}
 #pv{width:min(96vw,720px);max-height:92vh;background:#313338;color:#dbdee1;border-color:#1e1f22;padding:0;overflow:hidden}
 #pv[open]{display:flex;flex-direction:column}
 #pv .ph{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#2b2d31;border-bottom:1px solid #1e1f22}
@@ -89,14 +91,30 @@ dialog p{margin:0 0 8px;color:var(--soft);font-size:.88rem}
   .pane{display:flex!important}
   .back{display:none}
 }
+/* ===== navidad ===== */
+.head{position:relative;padding-bottom:26px}
+.head:after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20'%3E%3Cpath d='M0 2Q24 12 48 2T96 2' fill='none' stroke='%23b79df0' stroke-width='2'/%3E%3Cellipse cx='24' cy='12' rx='4' ry='6' fill='%23f4a6c6'/%3E%3Cellipse cx='72' cy='12' rx='4' ry='6' fill='%23ffd98a'/%3E%3Cellipse cx='48' cy='8' rx='3' ry='5' fill='%23a9d4f5'/%3E%3C/svg%3E") repeat-x}
+#tree{display:block;width:100%;max-width:400px;margin:0 auto 10px;border-radius:20px;box-shadow:0 8px 24px #7a5cc033}
+.orn{cursor:pointer;outline:0}
+.orn circle.b{stroke:#fff9;stroke-width:1.5}
+.orn.on circle.b,.orn:focus-visible circle.b,.orn:hover circle.b{stroke:#ffe58a;stroke-width:4}
+.orn text{fill:#fff;font:600 10px "Segoe UI",system-ui,sans-serif;text-anchor:middle}
+.orn text.nom{paint-order:stroke;stroke:#1f2a4a;stroke-width:3px}
+.luz{animation:luz 2.4s ease-in-out infinite alternate}
+@keyframes luz{to{opacity:.3}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.dib{display:block;width:170px;margin:0 auto 10px}
+@media (min-width:900px){#app{grid-template-columns:300px 300px 1fr}}
+@media (prefers-reduced-motion:reduce){.luz{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <div id="app" data-view="forums">
  <aside id="forums" class="pane">
-  <div class="head"><h1>Mis trabajos</h1><button id="theme">Tema</button></div>
-  <div class="scroll" id="flist"></div>
-  <div class="foot"><button class="primary" id="nf">+ Nuevo foro</button><button id="bk">Copia de seguridad</button></div>
+  <div class="head"><h1>🎄 Mis trabajos</h1><button id="nv" aria-pressed="true">❄ Nieve</button><button id="theme">Tema</button></div>
+  <div class="scroll"><svg id="tree" role="group" aria-label="Árbol de foros"></svg><div id="flist"></div></div>
+  <div class="foot"><button class="primary" id="nf">+ Nuevo foro</button><button id="bk">Copia de seguridad</button><button id="ab">Guardado automático</button></div>
  </aside>
  <section id="posts" class="pane">
   <div class="head"><button class="back" id="b1">←</button><h2 id="fname"></h2><button id="rf">Renombrar</button><button id="df" class="danger">Borrar</button></div>
@@ -106,7 +124,7 @@ dialog p{margin:0 0 8px;color:var(--soft);font-size:.88rem}
  </section>
  <main id="edit" class="pane">
   <div class="head"><button class="back" id="b2">←</button><span class="status" id="st" style="flex:1"></span><button class="primary" id="pvb2">Vista previa Discord</button><button id="dp" class="danger">Borrar</button></div>
-  <div id="noed" class="empty" style="display:none">Elegí un tema o creá uno nuevo.</div>
+  <div id="noed" class="empty" style="display:none"><svg class="dib" viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="100" cy="148" rx="90" ry="10" fill="#cfe3f0"/><g fill="#fff" stroke="#9bb8cc" stroke-width="2"><circle cx="80" cy="115" r="33"/><circle cx="80" cy="66" r="23"/></g><path d="M60 82q20 12 42 0l-2 10q-18 9-38 0zM96 90l8 30-12 2-4-30z" fill="#f4a6c6"/><path d="M58 50h44v-6H94V22H66v22h-8z" fill="#22333f"/><path d="M66 37h28v6H66z" fill="#f4a6c6"/><g fill="#22333f"><circle cx="72" cy="62" r="3"/><circle cx="89" cy="62" r="3"/><circle cx="80" cy="106" r="3"/><circle cx="80" cy="122" r="3"/></g><path d="M80 68l22 5-22 4z" fill="#f08a2c"/><g transform="translate(130 108)"><rect width="40" height="36" rx="3" fill="#b79df0"/><path d="M17 0h7v36h-7zM0 14h40v7H0z" fill="#f2b830"/><path d="M20 0q-18-16-12 0zM20 0q18-16 12 0z" fill="#f2b830"/></g></svg>Elegí un tema o creá uno nuevo.</div>
   <div id="ed">
    <input id="title" placeholder="Título">
    <div id="tb">
@@ -125,6 +143,13 @@ dialog p{margin:0 0 8px;color:var(--soft);font-size:.88rem}
  <p>Copiá este texto (incluye las imágenes) y guardalo en un lugar seguro. Para restaurar, pegalo acá y tocá Restaurar.</p>
  <textarea id="bkt"></textarea>
  <div class="row"><button class="primary" id="cp">Copiar</button><button id="rs">Restaurar</button><button id="cl">Cerrar</button></div>
+</dialog>
+<dialog id="abd">
+ <p style="color:var(--ink);font-size:1rem;font-weight:600">Guardado automático cada 4 días</p>
+ <label class="sw"><input type="checkbox" id="abon"> Activado</label>
+ <label class="sw"><input type="checkbox" id="abrep"> Reemplazar el archivo anterior</label>
+ <p id="abinfo"></p>
+ <div class="row"><button class="primary" id="abnow">Guardar ahora</button><button id="abdir">Elegir carpeta</button><button id="abx">Cerrar</button></div>
 </dialog>
 <dialog id="pv">
  <div class="ph"><b id="pvt">Vista previa</b><button id="pvc">Cerrar</button></div>
@@ -163,7 +188,7 @@ function persist(){
 }
 function later(){$("st").textContent="Guardando…";clearTimeout(T);T=setTimeout(persist,300)}
 function view(v){app.dataset.view=v}
-function rForums(){$("flist").innerHTML=S.f.map(function(f){return '<div class="item'+(f.id===S.fa?' on':'')+'" data-id="'+f.id+'"><span class="h">#</span>'+esc(f.n)+'<span class="c">'+f.p.length+'</span></div>'}).join("")}
+function rForums(){$("flist").innerHTML=S.f.map(function(f){return '<div class="item'+(f.id===S.fa?' on':'')+'" data-id="'+f.id+'"><span class="h">#</span>'+esc(f.n)+'<span class="c">'+f.p.length+'</span></div>'}).join("");rTree()}
 function rPosts(){
   var f=F(),q=$("q").value.toLowerCase();$("fname").textContent="# "+f.n;
   var l=f.p.filter(function(p){return (p.t+" "+p.b).toLowerCase().indexOf(q)>-1}).sort(function(a,b){return b.u-a.u});
@@ -346,7 +371,7 @@ try{var th=localStorage.getItem(K+"-tema");if(th)root.dataset.theme=th}catch(e){
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 try{document.execCommand("defaultParagraphSeparator",false,"div")}catch(e){}
 function boot(){
-  function go(d){S=d;if(!S){try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}}load();all();persist()}
+  function go(d){S=d;if(!S){try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}}load();all();persist();abStart()}
   try{
     var r=indexedDB.open("foros-andro",1);
     r.onupgradeneeded=function(){r.result.createObjectStore("s")};
@@ -354,6 +379,136 @@ function boot(){
     r.onerror=function(){go(null)};
   }catch(e){go(null)}
 }
+/* ===== guardado automático cada 4 días ===== */
+var BN="Trabajos - Bakcup",EVERY=4*864e5,FS=!!window.showDirectoryPicker,DIR=null,BUSY=false,LATER=false;
+var AB={on:false,rep:true,last:0};
+try{Object.assign(AB,JSON.parse(localStorage.getItem(K+"-auto"))||{})}catch(e){}
+function abSave(){try{localStorage.setItem(K+"-auto",JSON.stringify(AB))}catch(e){}abPaint()}
+function fecha(t){return new Date(t).toLocaleString("es-AR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+function abPaint(msg){
+  $("abon").checked=AB.on;$("abrep").checked=AB.rep;$("abrep").disabled=!FS;$("abdir").style.display=FS?"":"none";
+  var t=FS?(DIR?"Carpeta: "+DIR.name+". ":"Falta elegir dónde crear la carpeta “"+BN+"”. ")
+          :"Este navegador no permite crear carpetas ni reemplazar archivos: el .txt va a Descargas. ";
+  t+=AB.last?"Último: "+fecha(AB.last)+". ":"Todavía no se guardó ninguno. ";
+  if(AB.on&&AB.last)t+="Próximo: "+fecha(AB.last+EVERY)+".";
+  $("abinfo").textContent=msg||t;
+}
+function nombre(){
+  if(AB.rep&&FS)return BN+".txt";
+  var d=new Date(),z=function(n){return("0"+n).slice(-2)};
+  return BN+" "+d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+" "+z(d.getHours())+"h"+z(d.getMinutes())+"m"+z(d.getSeconds())+".txt";
+}
+function setDir(h){
+  DIR=h;
+  try{DB.transaction("s","readwrite").objectStore("s").put(h,"bkdir")}catch(e){}
+}
+function pick(then){
+  window.showDirectoryPicker({id:"trabajos",mode:"readwrite",startIn:"documents"}).then(function(h){
+    return h.name===BN?h:h.getDirectoryHandle(BN,{create:true});
+  }).then(function(h){setDir(h);abPaint();if(then)then()})
+  .catch(function(e){abPaint(e.name==="AbortError"?"No elegiste ninguna carpeta.":"No se pudo usar esa carpeta. Probá con otra.")});
+}
+function hecho(){AB.last=Date.now();LATER=false;abSave();$("st").textContent="Backup guardado"}
+function descargar(){
+  var a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"text/plain;charset=utf-8"}));
+  a.href=u;a.download=nombre();document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u)},60000);hecho();
+}
+function escribir(){
+  if(BUSY)return;BUSY=true;persist();
+  var data=JSON.stringify(S);
+  DIR.getFileHandle(nombre(),{create:true}).then(function(f){return f.createWritable()})
+  .then(function(w){return w.write(data).then(function(){return w.close()})})
+  .then(function(){BUSY=false;hecho()})
+  .catch(function(){BUSY=false;LATER=true;$("st").textContent="No se pudo guardar el backup";abPaint("No se pudo guardar. Volvé a elegir la carpeta.")});
+}
+/* se llama desde un clic: puede pedir permiso o abrir el selector */
+function guardarYa(){
+  persist();
+  if(!FS){descargar();return}
+  if(!DIR){pick(escribir);return}
+  DIR.requestPermission({mode:"readwrite"}).then(function(r){
+    if(r==="granted")escribir();else{LATER=true;abPaint("Falta el permiso para escribir en la carpeta.")}
+  }).catch(function(){abPaint("No se pudo pedir permiso. Volvé a elegir la carpeta.")});
+}
+/* revisión automática */
+function revisar(){
+  if(!S||!AB.on||BUSY||LATER||COMP||document.hidden||Date.now()-AB.last<EVERY)return;
+  var pedir=function(){
+    if(document.querySelector("dialog[open]")||$("ed").contains(document.activeElement))return;
+    ask("Toca hacer el backup de 4 días. ¿Guardarlo ahora?",null,guardarYa);
+    LATER=true;
+  };
+  if(FS&&DIR)DIR.queryPermission({mode:"readwrite"}).then(function(r){if(r==="granted")escribir();else pedir()}).catch(pedir);
+  else pedir();
+}
+function abStart(){
+  var fin=function(){abPaint();revisar()};
+  if(!FS||!DB){fin();return}
+  try{var q=DB.transaction("s").objectStore("s").get("bkdir");q.onsuccess=function(){DIR=q.result||null;fin()};q.onerror=fin}catch(e){fin()}
+}
+$("ab").onclick=function(){abPaint();$("abd").showModal()};
+$("abx").onclick=function(){$("abd").close();revisar()};
+$("abon").onchange=function(){
+  AB.on=this.checked;LATER=false;abSave();
+  if(AB.on&&Date.now()-AB.last>=EVERY)guardarYa();
+};
+$("abrep").onchange=function(){AB.rep=this.checked;abSave()};
+$("abnow").onclick=guardarYa;
+$("abdir").onclick=function(){pick()};
+document.addEventListener("visibilitychange",function(){if(!document.hidden)revisar()});
+setInterval(revisar,6e5);
+
+/* ===== árbol: un adorno por foro ===== */
+var COL=["#f283b0","#f5b945","#69b7ee","#a98aec","#ff9273","#4fcbb8"];
+function rTree(){
+  var n=S.f.length,filas=0,cab=0;while(cab<n||filas<4){filas++;cab+=Math.min(filas,4)}
+  var H=filas*58+165,base=filas*58+62,i,j,k=0;
+  var o='<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2154"/><stop offset=".65" stop-color="#6b4f9e"/><stop offset="1" stop-color="#d99bc4"/></linearGradient><linearGradient id="hoja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fb392"/><stop offset="1" stop-color="#1d5c5a"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#fff2b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff2b0" stop-opacity="0"/></radialGradient>';
+  COL.forEach(function(c,m){o+='<radialGradient id="bola'+m+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>'});
+  o+='</defs><rect width="300" height="'+H+'" fill="url(#cielo)"/><circle cx="256" cy="40" r="17" fill="#fff4cf"/><circle cx="249" cy="34" r="15" fill="#33265e"/>';
+  for(i=0;i<22;i++)o+='<circle class="luz" style="animation-delay:'+(i%7)*.35+'s" cx="'+(i*83%296+2)+'" cy="'+(i*47%(base-40)+8)+'" r="'+(1+i%3*.5)+'" fill="#fff"/>';
+  o+='<path d="M0 '+(base+30)+'Q70 '+(base+4)+' 150 '+(base+28)+'T300 '+(base+22)+'V'+H+'H0Z" fill="#d8d3f5"/><ellipse cx="150" cy="'+(base+46)+'" rx="175" ry="30" fill="#fbf7ff"/><rect x="136" y="'+(base-10)+'" width="28" height="46" rx="5" fill="#8a5a55"/>';
+  for(i=filas-1;i>=0;i--){
+    var y=70+i*58,w=Math.min(66+i*28,144),b=y+34,borde="",paso=w*2/6;
+    for(j=0;j<6;j++)borde+='Q'+(150+w-paso*(j+.5))+' '+(b+17)+' '+(150+w-paso*(j+1))+' '+b;
+    o+='<path d="M150 '+(y-52)+'Q'+(150+w*.35)+' '+(y+2)+' '+(150+w)+' '+b+borde+'Q'+(150-w*.35)+' '+(y+2)+' 150 '+(y-52)+'Z" fill="url(#hoja)"/><path d="M'+(150+w)+' '+b+borde+'" fill="none" stroke="#eef8ff" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="M'+(150-w*.6)+' '+(y+8)+'Q150 '+(y+44)+' '+(150+w*.6)+' '+(y+8)+'" fill="none" stroke="#ffe3a0" stroke-width="1.5" opacity=".8"/>';
+    for(j=1;j<8;j++){var t=j/8;o+='<circle class="luz" style="animation-delay:'+(i+j)%5*.4+'s" cx="'+(150-w*.6+w*1.2*t)+'" cy="'+(y+8+72*t*(1-t))+'" r="3" fill="'+["#fff2b0","#ffb3d1","#bfe6ff"][j%3]+'"/>'}
+  }
+  for(i=0;i<filas;i++){
+    var c=Math.min(i+1,4,n-k),yy=70+i*58;
+    for(j=0;j<c;j++,k++){
+      var f=S.f[k],x=150+(j-(c-1)/2)*60,corto=f.n.length>10?f.n.slice(0,9)+"…":f.n;
+      o+='<g class="orn'+(f.id===S.fa?" on":"")+'" data-id="'+f.id+'" tabindex="0" role="button" aria-label="Abrir foro '+esc(f.n)+'"><title>'+esc(f.n)+" ("+f.p.length+')</title><circle cx="'+x+'" cy="'+yy+'" r="'+(f.id===S.fa?28:20)+'" fill="url(#halo)" opacity=".6"/><circle cx="'+x+'" cy="'+(yy-20)+'" r="3.5" fill="none" stroke="#ffe3a0" stroke-width="1.5"/><rect x="'+(x-5)+'" y="'+(yy-19)+'" width="10" height="6" rx="1.5" fill="#f2c94c"/><circle class="b" cx="'+x+'" cy="'+yy+'" r="15" fill="url(#bola'+k%COL.length+')"/><text class="nom" x="'+x+'" y="'+(yy+4)+'">'+f.p.length+'</text><text class="nom" x="'+x+'" y="'+(yy+29)+'">'+esc(corto)+'</text></g>';
+    }
+  }
+  o+='<circle class="luz" cx="150" cy="20" r="30" fill="url(#halo)"/><path d="M150 1l5.5 13 14 1.5-10.5 9.5 3 14-12-7.5-12 7.5 3-14-10.5-9.5 14-1.5z" fill="#ffd85e" stroke="#fff6cc" stroke-width="1.5" stroke-linejoin="round"/>';
+  [[52,0,34,"#f4a6c6"],[90,18,28,"#a9d4f5"],[212,12,36,"#b79df0"]].forEach(function(g){var q=g[2],m=q/2;
+    o+='<g transform="translate('+g[0]+' '+(base+g[1])+')"><rect width="'+q+'" height="'+(q-4)+'" rx="4" fill="'+g[3]+'"/><rect x="-2" width="'+(q+4)+'" height="8" rx="3" fill="'+g[3]+'" stroke="#fff8"/><path d="M'+(m-3)+' 0h6v'+(q-4)+'h-6zM'+m+' 0q-16-14-11 0zM'+m+' 0q16-14 11 0z" fill="#fff4cf"/></g>'});
+  var tr=$("tree");tr.setAttribute("viewBox","0 0 300 "+H);tr.innerHTML=o;
+}
+function abrirForo(e){
+  var g=e.target.closest(".orn");if(!g||(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" "))return;
+  e.preventDefault();S.fa=g.dataset.id;S.pa=null;$("q").value="";all();view("posts");persist();
+}
+$("tree").onclick=abrirForo;$("tree").onkeydown=abrirForo;
+
+/* ===== nieve ===== */
+(function(){
+  var c=$("snow"),x=c.getContext("2d"),id=0,on=!matchMedia("(prefers-reduced-motion: reduce)").matches,F2=[];
+  try{var v=localStorage.getItem(K+"-nieve");if(v)on=v==="1"}catch(e){}
+  for(var i=0;i<60;i++)F2.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.5,v:.0004+Math.random()*.001});
+  function size(){c.width=innerWidth;c.height=innerHeight}
+  function draw(t){
+    x.clearRect(0,0,c.width,c.height);x.fillStyle=dark()?"rgba(255,255,255,.75)":"rgba(110,160,200,.55)";
+    F2.forEach(function(f){f.y=(f.y+f.v)%1;x.beginPath();x.arc(f.x*c.width+Math.sin(t/900+f.r*9)*12,f.y*c.height,f.r,0,7);x.fill()});
+    id=requestAnimationFrame(draw);
+  }
+  function set(){cancelAnimationFrame(id);c.style.display=on?"":"none";$("nv").setAttribute("aria-pressed",on);$("nv").style.opacity=on?1:.55;if(on)id=requestAnimationFrame(draw)}
+  addEventListener("resize",size);size();set();
+  $("nv").onclick=function(){on=!on;try{localStorage.setItem(K+"-nieve",on?"1":"0")}catch(e){}set()};
+})();
+
 boot();
 </script>
 </body>
